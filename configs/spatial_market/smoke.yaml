@@ -1,0 +1,7 @@
+# Smoke-test configuration — tiny world, few agents, short horizon.
+# Inherits most defaults from base.yaml; override only what changes.
+
+n_agents: 16
+world_size: 5.0
+horizon: 50
+seed: 0

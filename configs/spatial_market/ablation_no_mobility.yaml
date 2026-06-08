@@ -1,0 +1,4 @@
+# Ablation: prohibitively expensive movement -> agents are effectively immobile.
+# Inherits everything else from base.yaml.
+
+movement_cost: 1.0e9

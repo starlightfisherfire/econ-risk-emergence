@@ -1,0 +1,71 @@
+# Division of Labor — Base Configuration
+# Full experiment: PPO + GA, with traits and switch cost
+
+env:
+  n_agents: 16
+  horizon: 200
+  trait_dim: 2
+  initial_wealth: 1.0
+  initial_energy: 1.0
+  initial_inventory_A: 0.0
+  initial_inventory_B: 0.0
+
+  # Production
+  productivity_A: 1.0
+  productivity_B: 1.0
+
+  # Skill mapping: skill_X_i = trait_to_skill(z_i)
+  # Simple linear: skill = z · direction + baseline
+  skill_baseline: 0.2
+  skill_direction_A: [1.0, 0.0]   # z[0] affects skill_A
+  skill_direction_B: [0.0, 1.0]   # z[1] affects skill_B
+  skill_scale: 0.5
+
+  # Survival
+  basic_metabolism: 0.05
+  bankruptcy_threshold: 0.01
+  energy_decay: 0.02
+  energy_conversion_consumption: 0.3
+  energy_cap: 1.0
+
+  # Switch cost
+  switch_cost: 0.1
+  cognitive_load_penalty: 0.0  # Disabled, use switch_cost instead
+
+  # Reward
+  alive_reward: 1.0
+  death_penalty: -10.0
+  reward_mode: "individual_survival"  # individual_survival | group_survival_productivity
+
+# GA
+ga:
+  population_size: 16
+  n_generations: 50
+  elite_count: 4
+  crossover_prob: 0.8
+  mutation_prob: 0.2
+  mutation_scale: 0.05
+  trait_bounds: [-1.0, 1.0]
+
+  # Fitness weights
+  fitness_beta: 0.1    # log wealth weight
+  fitness_gamma: 0.01  # contribution weight
+
+# PPO (inner loop, placeholder for smoke)
+ppo:
+  enabled: true
+  obs_dim: 8            # [log_wealth, energy, inv_A, inv_B, trait[0], trait[1], step_norm, last_task]
+  act_dim: 4            # [effort_A, effort_B, consume_A, consume_B]
+  hidden: 64
+  lr: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coeff: 0.01
+  value_coeff: 0.5
+  max_grad_norm: 0.5
+  n_epochs: 4
+  batch_size: 64
+  ppo_steps_per_generation: 500
+
+seed: 42

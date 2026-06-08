@@ -1,0 +1,18 @@
+primary_metrics:
+  - mean_allocation
+  - survival_rate
+  - bankruptcy_rate
+  - median_lifetime
+  - terminal_wealth
+  - geometric_growth
+  - behavioral_crra
+
+secondary_metrics:
+  - allocation_std
+  - energy_path
+  - wealth_path
+
+statistical_tests:
+  - bootstrap_ci
+  - mann_whitney_u
+  - ks_test

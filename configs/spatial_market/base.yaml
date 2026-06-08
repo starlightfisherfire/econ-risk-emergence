@@ -1,0 +1,38 @@
+# Base configuration for the spatial market environment
+# All numerical values are in arbitrary units unless noted otherwise.
+
+n_agents: 64
+world_size: 10.0
+horizon: 200
+
+# Observation / interaction geometry
+observation_radius: 2.0
+max_trade_radius: 1.5
+
+# Movement
+movement_cost: 0.01
+
+# Transaction costs
+friction_kappa: 0.1
+transaction_cost_mode: "linear"  # "linear" or "convex"
+
+# Initial endowments (per agent)
+initial_wealth: 10.0
+initial_energy: 5.0
+initial_inventory_A: 5.0
+initial_inventory_B: 5.0
+
+# Metabolism / survival mechanics
+basic_metabolism: 0.05        # energy consumed per step regardless of activity
+bankruptcy_threshold: 0.01    # wealth below this -> agent is bankrupt & removed
+energy_decay: 0.02            # additional fraction of energy lost each step
+
+# Goods
+n_goods: 2
+good_names: ["A", "B"]
+
+# Policy (for fixed / rule-based agents)
+policy_mode: "fixed"          # "fixed", "random", or "rl"
+
+# Reproducibility
+seed: 42

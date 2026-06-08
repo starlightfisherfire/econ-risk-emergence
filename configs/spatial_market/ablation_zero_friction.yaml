@@ -1,0 +1,4 @@
+# Ablation: zero spatial friction -> transaction costs are always zero.
+# Inherits everything else from base.yaml.
+
+friction_kappa: 0.0

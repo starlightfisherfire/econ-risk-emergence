@@ -1,0 +1,4 @@
+# Ablation: random price-setting agents (no learning, no strategy).
+# Inherits everything else from base.yaml.
+
+policy_mode: "random"

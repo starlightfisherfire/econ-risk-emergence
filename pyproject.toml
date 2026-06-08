@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "econ-risk-emergence"
+version = "0.1.0"
+description = "Endogenous Emergence of Risk Aversion from RL under Non-Ergodic Survival Constraints"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "pytest",
+]

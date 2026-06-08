@@ -1,0 +1,5 @@
+plot_learning_curves: true
+plot_survival_hist: true
+plot_allocation_dist: true
+plot_crra_fit: true
+plot_shock_response: true

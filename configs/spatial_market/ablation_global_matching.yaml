@@ -1,0 +1,4 @@
+# Ablation: effectively global matching — every agent can trade with every other agent.
+# Inherits everything else from base.yaml.
+
+max_trade_radius: 100.0
